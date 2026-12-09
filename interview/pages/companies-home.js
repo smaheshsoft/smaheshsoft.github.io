@@ -8,8 +8,8 @@ window.Pages['companies-home'] = `
 
   <div class="stats-bar">
     <div class="stat-box"><div class="num">11</div><div class="label">Companies</div></div>
-    <div class="stat-box"><div class="num">200+</div><div class="label">Questions</div></div>
-    <div class="stat-box"><div class="num">19</div><div class="label">Rounds</div></div>
+    <div class="stat-box"><div class="num">215+</div><div class="label">Questions</div></div>
+    <div class="stat-box"><div class="num">20</div><div class="label">Rounds</div></div>
   </div>
 
   <div class="alert tip">
@@ -164,6 +164,15 @@ window.Pages['companies-home'] = `
       <div class="card-meta">
         <span class="tag blue">9 Questions</span><span class="tag">Multi-Tenant</span>
         <span class="tag">Zero Trust</span><span class="tag">.NET</span>
+      </div>
+    </div>
+    <div class="card" onclick="showPage('solera1', document.querySelector('[onclick*=solera1]'))">
+      <div class="card-icon">🚗</div>
+      <h3>Solera – Round 1 (Feedback)</h3>
+      <p>Driving-video telemetry platform design with the panel's feedback: scale estimation before technology, PostgreSQL partitioning and denormalization, Cassandra modelling, plus or minus five second event correlation SQL, sliding-window and heap algorithms, real-time streaming, transactional outbox with idempotency and DLQ, observability metrics, embeddings, prompt injection and agent frameworks.</p>
+      <div class="card-meta">
+        <span class="tag blue">15 Questions</span><span class="tag">System Design</span>
+        <span class="tag">Time-Series</span><span class="tag">Agentic AI</span>
       </div>
     </div>
   </div>
