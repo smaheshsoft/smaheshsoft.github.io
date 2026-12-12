@@ -26,6 +26,8 @@ const PAGE_META = {
   'epam1':                    { title:'EPAM – Round 1',                icon:'🧩', cat:'company'   },
   'epam2':                    { title:'EPAM – Round 2',                icon:'🎓', cat:'company'   },
   'solera1':                  { title:'Solera – Round 1 (Feedback)',   icon:'🚗', cat:'company'   },
+  'zarthi1':                  { title:'Zarthi – Round 1',              icon:'🛒', cat:'company'   },
+  'zarthi2':                  { title:'Zarthi – Round 2',              icon:'🛒', cat:'company'   },
   'truevalue1':               { title:'Truevaluelabs – Round 1',       icon:'🏷️', cat:'company'   },
   'wipro':                    { title:'Wipro',                         icon:'🔷', cat:'company'   },
   'aezion':                   { title:'Aezion – Round 1',              icon:'🧭', cat:'company'   },
@@ -131,7 +133,7 @@ let _lastPageLink = null;
 
 function showPage(id, link) {
   document.querySelectorAll('#sidebar nav a').forEach(a => a.classList.remove('active'));
-  if (link) link.classList.add('active');
+  if (link) { link.classList.add('active'); expandAncestors(link); }
   _lastPageId   = id;
   _lastPageLink = link;
   const content = window.Pages[id];
@@ -153,7 +155,35 @@ function toggleGroup(id, label) {
   const isCollapsed = grp.classList.toggle('collapsed');
   chevron.style.transform = isCollapsed ? 'rotate(-90deg)' : 'rotate(0deg)';
   grp.style.maxHeight = isCollapsed ? '0' : grp.scrollHeight + 'px';
+  releaseAncestorHeights(grp);
   persistNavGroups();   // remember expanded/collapsed sections across refresh
+}
+
+// Nested sub-menus (company > rounds): parents must not clip a child that expands.
+function releaseAncestorHeights(el) {
+  let p = el.parentElement ? el.parentElement.closest('.nav-group') : null;
+  while (p) {
+    if (!p.classList.contains('collapsed')) p.style.maxHeight = 'none';
+    p = p.parentElement ? p.parentElement.closest('.nav-group') : null;
+  }
+}
+
+// Open any collapsed group that holds the given link (so the active page is visible).
+function expandAncestors(link) {
+  let changed = false;
+  let g = link.closest('.nav-group');
+  while (g) {
+    if (g.classList.contains('collapsed')) {
+      g.classList.remove('collapsed');
+      const label = g.previousElementSibling;
+      const chevron = label ? label.querySelector('.chevron') : null;
+      if (chevron) chevron.style.transform = 'rotate(0deg)';
+      g.style.maxHeight = 'none';
+      changed = true;
+    }
+    g = g.parentElement ? g.parentElement.closest('.nav-group') : null;
+  }
+  if (changed) persistNavGroups();
 }
 
 // ── SIDEBAR GROUP STATE (survive refresh) ──────────────────────────────────────
@@ -174,14 +204,17 @@ function persistNavGroups() {
 function restoreNavGroups() {
   let collapsed = [];
   try { collapsed = JSON.parse(localStorage.getItem(NAV_GROUPS_KEY) || '[]'); } catch (e) {}
+  let hasSaved = true;
+  try { hasSaved = localStorage.getItem(NAV_GROUPS_KEY) !== null; } catch (e) {}
   const collapsedSet = new Set(collapsed);
+  if (!hasSaved) document.querySelectorAll('#sidebar nav .sub-group').forEach(g => collapsedSet.add(g.id));
   document.querySelectorAll('#sidebar nav .nav-group').forEach(g => {
     const isCollapsed = collapsedSet.has(g.id);   // groups not saved default to expanded
     const label = g.previousElementSibling;       // the matching .section-label
     const chevron = label ? label.querySelector('.chevron') : null;
     g.classList.toggle('collapsed', isCollapsed);
     if (chevron) chevron.style.transform = isCollapsed ? 'rotate(-90deg)' : 'rotate(0deg)';
-    g.style.maxHeight = isCollapsed ? '0' : g.scrollHeight + 'px';
+    g.style.maxHeight = isCollapsed ? '0' : (g.querySelector('.nav-group') ? 'none' : g.scrollHeight + 'px');
   });
 }
 
@@ -379,3 +412,74 @@ function restoreNavState() {
   }
   return false;
 }
+
+// ── IMAGE LIGHTBOX ────────────────────────────────────────────────────────────
+// Clicking an image link inside page content opens it in a popup instead of a new tab.
+// Esc, the close button, or a click outside the image closes it; arrow keys step through images.
+(function () {
+  let overlay = null, imgEl = null, capEl = null, list = [], idx = 0;
+
+  function build() {
+    overlay = document.createElement('div');
+    overlay.id = 'lightbox';
+    overlay.innerHTML =
+      '<button type="button" class="lb-close" aria-label="Close">✕</button>' +
+      '<button type="button" class="lb-nav lb-prev" aria-label="Previous">‹</button>' +
+      '<figure><img alt=""><figcaption></figcaption></figure>' +
+      '<button type="button" class="lb-nav lb-next" aria-label="Next">›</button>';
+    document.body.appendChild(overlay);
+    imgEl = overlay.querySelector('img');
+    capEl = overlay.querySelector('figcaption');
+    overlay.addEventListener('click', e => {
+      if (e.target.closest('.lb-close') || e.target === overlay || e.target.tagName === 'FIGURE') close();
+      else if (e.target.closest('.lb-prev')) step(-1);
+      else if (e.target.closest('.lb-next')) step(1);
+    });
+  }
+
+  function show() {
+    const a = list[idx];
+    const img = a.querySelector('img');
+    imgEl.src = a.getAttribute('href');
+    imgEl.alt = img ? img.alt : '';
+    capEl.textContent = (img && img.alt) ? img.alt + (list.length > 1 ? '   (' + (idx + 1) + ' / ' + list.length + ')' : '') : '';
+    overlay.classList.toggle('single', list.length < 2);
+  }
+
+  function open(a) {
+    if (!overlay) build();
+    const scope = a.closest('.ans-block') || document.getElementById('content');   // step only through images of the same block
+    list = Array.from(scope.querySelectorAll('a[data-lightbox]'));
+    idx = Math.max(0, list.indexOf(a));
+    show();
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function close() {
+    if (!overlay) return;
+    overlay.classList.remove('open');
+    imgEl.removeAttribute('src');
+    document.body.style.overflow = '';
+  }
+
+  function step(d) {
+    if (list.length < 2) return;
+    idx = (idx + d + list.length) % list.length;
+    show();
+  }
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('#content a[data-lightbox]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;   // modified clicks keep the browser default
+    e.preventDefault();
+    open(a);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!overlay || !overlay.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'ArrowRight') step(1);
+  });
+})();

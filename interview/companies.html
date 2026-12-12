@@ -42,23 +42,43 @@
     <div class="section-label" onclick="toggleGroup('grp-companies',this)">Company Rounds <span class="chevron">▼</span></div>
     <div class="nav-group" id="grp-companies">
       <a href="#" onclick="showPage('wellsfargo',this);return false;">🏦 Wells Fargo <span class="badge">15</span></a>
-      <a href="#" onclick="showPage('alstom1',this);return false;">🚄 Alstom – Round 1 <span class="badge">6</span></a>
-      <a href="#" onclick="showPage('alstom2',this);return false;">🚄 Alstom – Round 2 <span class="badge">4</span></a>
+      <div class="company-label" onclick="toggleGroup('co-alstom',this)">🚄 Alstom <span class="chevron">▼</span></div>
+      <div class="nav-group sub-group" id="co-alstom">
+        <a href="#" onclick="showPage('alstom1',this);return false;">Round 1 <span class="badge">6</span></a>
+        <a href="#" onclick="showPage('alstom2',this);return false;">Round 2 <span class="badge">4</span></a>
+      </div>
       <a href="#" onclick="showPage('bosch',this);return false;">⚙️ Bosch <span class="badge">8</span></a>
       <a href="#" onclick="showPage('cts',this);return false;">💼 CTS <span class="badge">14</span></a>
-      <a href="#" onclick="showPage('netsmart',this);return false;">🏥 Netsmart <span class="badge">6</span></a>
-      <a href="#" onclick="showPage('netsmart2',this);return false;">🏥 Netsmart – 2nd Attempt <span class="badge">21</span></a>
+      <div class="company-label" onclick="toggleGroup('co-netsmart',this)">🏥 Netsmart <span class="chevron">▼</span></div>
+      <div class="nav-group sub-group" id="co-netsmart">
+        <a href="#" onclick="showPage('netsmart',this);return false;">First Attempt <span class="badge">6</span></a>
+        <a href="#" onclick="showPage('netsmart2',this);return false;">2nd Attempt <span class="badge">21</span></a>
+      </div>
       <a href="#" onclick="showPage('wipro',this);return false;">🔷 Wipro <span class="badge">20</span></a>
       <a href="#" onclick="showPage('aezion',this);return false;">🧭 Aezion – Round 1 <span class="badge">24</span></a>
-      <a href="#" onclick="showPage('solera',this);return false;">🔋 Solera <span class="badge">10</span></a>
-      <a href="#" onclick="showPage('amtech',this);return false;">🧵 AM Tech Software – Round 1 <span class="badge">13</span></a>
-      <a href="#" onclick="showPage('amtech2',this);return false;">🧵 AM Tech Software – Round 2 <span class="badge">11</span></a>
-      <a href="#" onclick="showPage('amtech3',this);return false;">🚌 AM Tech Software – Round 3 <span class="badge">11</span></a>
-      <a href="#" onclick="showPage('amtech4',this);return false;">🔄 AM Tech Software – Round 4 <span class="badge">7</span></a>
-      <a href="#" onclick="showPage('epam1',this);return false;">🧩 EPAM – Round 1 <span class="badge">14</span></a>
-      <a href="#" onclick="showPage('epam2',this);return false;">🎓 EPAM – Round 2 <span class="badge">16</span></a>
+      <div class="company-label" onclick="toggleGroup('co-solera',this)">🔋 Solera <span class="chevron">▼</span></div>
+      <div class="nav-group sub-group" id="co-solera">
+        <a href="#" onclick="showPage('solera',this);return false;">Interview <span class="badge">10</span></a>
+        <a href="#" onclick="showPage('solera1',this);return false;">Round 1 (Feedback) <span class="badge">15</span></a>
+      </div>
+      <div class="company-label" onclick="toggleGroup('co-amtech',this)">🧵 AM Tech Software <span class="chevron">▼</span></div>
+      <div class="nav-group sub-group" id="co-amtech">
+        <a href="#" onclick="showPage('amtech',this);return false;">Round 1 <span class="badge">13</span></a>
+        <a href="#" onclick="showPage('amtech2',this);return false;">Round 2 <span class="badge">11</span></a>
+        <a href="#" onclick="showPage('amtech3',this);return false;">Round 3 <span class="badge">11</span></a>
+        <a href="#" onclick="showPage('amtech4',this);return false;">Round 4 <span class="badge">7</span></a>
+      </div>
+      <div class="company-label" onclick="toggleGroup('co-epam',this)">🧩 EPAM <span class="chevron">▼</span></div>
+      <div class="nav-group sub-group" id="co-epam">
+        <a href="#" onclick="showPage('epam1',this);return false;">Round 1 <span class="badge">14</span></a>
+        <a href="#" onclick="showPage('epam2',this);return false;">Round 2 <span class="badge">16</span></a>
+      </div>
       <a href="#" onclick="showPage('truevalue1',this);return false;">🏷️ Truevaluelabs – Round 1 <span class="badge">9</span></a>
-      <a href="#" onclick="showPage('solera1',this);return false;">🚗 Solera – Round 1 (Feedback) <span class="badge">15</span></a>
+      <div class="company-label" onclick="toggleGroup('co-zarthi',this)">🛒 Zarthi <span class="chevron">▼</span></div>
+      <div class="nav-group sub-group" id="co-zarthi">
+        <a href="#" onclick="showPage('zarthi1',this);return false;">Round 1 <span class="badge">5</span></a>
+        <a href="#" onclick="showPage('zarthi2',this);return false;">Round 2 <span class="badge">9</span></a>
+      </div>
     </div>
 
     <div class="section-label" onclick="toggleGroup('grp-topics',this)">Quick Topics <span class="chevron">▼</span></div>
@@ -106,6 +126,8 @@
 <script src="pages/epam2.js"></script>
 <script src="pages/truevalue1.js"></script>
 <script src="pages/solera1.js"></script>
+<script src="pages/zarthi1.js"></script>
+<script src="pages/zarthi2.js"></script>
 <script src="pages/topics.js"></script>
 
 <!-- Shared app logic (this page keeps its OWN saved page/scroll/section state) -->

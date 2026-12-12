@@ -7,9 +7,9 @@ window.Pages['companies-home'] = `
   </div>
 
   <div class="stats-bar">
-    <div class="stat-box"><div class="num">11</div><div class="label">Companies</div></div>
-    <div class="stat-box"><div class="num">215+</div><div class="label">Questions</div></div>
-    <div class="stat-box"><div class="num">20</div><div class="label">Rounds</div></div>
+    <div class="stat-box"><div class="num">12</div><div class="label">Companies</div></div>
+    <div class="stat-box"><div class="num">225+</div><div class="label">Questions</div></div>
+    <div class="stat-box"><div class="num">22</div><div class="label">Rounds</div></div>
   </div>
 
   <div class="alert tip">
@@ -173,6 +173,22 @@ window.Pages['companies-home'] = `
       <div class="card-meta">
         <span class="tag blue">15 Questions</span><span class="tag">System Design</span>
         <span class="tag">Time-Series</span><span class="tag">Agentic AI</span>
+      </div>
+    </div>
+    <div class="card" onclick="showPage('zarthi1', document.querySelector('[onclick*=zarthi1]'))">
+      <div class="card-icon">🛒</div>
+      <h3>Zarthi – Round 1</h3>
+      <p>Introduction and career roadmap (Senior Enterprise Architect / technology leadership), approach to a customer problem statement, high-availability design and the event-driven patterns followed.</p>
+      <div class="card-meta">
+        <span class="tag blue">5 Questions</span><span class="tag">Approach</span><span class="tag">High Availability</span><span class="tag">Event-Driven</span>
+      </div>
+    </div>
+    <div class="card" onclick="showPage('zarthi2', document.querySelector('[onclick*=zarthi2]'))">
+      <div class="card-icon">🛒</div>
+      <h3>Zarthi – Round 2</h3>
+      <p>Retail platform design review: the problem statement and proposed solution, designing from failure modes, order placement when services fail, confirm-first order flow with a 202 fallback, payment provider silence, cost reduction when orders fall 30% with legacy still running, and rollback of the first store to legacy.</p>
+      <div class="card-meta">
+        <span class="tag blue">9 Questions</span><span class="tag">System Design</span><span class="tag">Resilience</span><span class="tag">Migration</span>
       </div>
     </div>
   </div>
