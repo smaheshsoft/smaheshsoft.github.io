@@ -7,9 +7,9 @@ window.Pages['companies-home'] = `
   </div>
 
   <div class="stats-bar">
-    <div class="stat-box"><div class="num">12</div><div class="label">Companies</div></div>
-    <div class="stat-box"><div class="num">225+</div><div class="label">Questions</div></div>
-    <div class="stat-box"><div class="num">22</div><div class="label">Rounds</div></div>
+    <div class="stat-box"><div class="num">15</div><div class="label">Companies</div></div>
+    <div class="stat-box"><div class="num">245+</div><div class="label">Questions</div></div>
+    <div class="stat-box"><div class="num">25</div><div class="label">Rounds</div></div>
   </div>
 
   <div class="alert tip">
@@ -96,7 +96,7 @@ window.Pages['companies-home'] = `
     </div>
     <div class="card" onclick="showPage('solera', document.querySelector('[onclick*=solera]'))">
       <div class="card-icon">🔋</div>
-      <h3>Solera</h3>
+      <h3>Solera – Attempt 1 (earlier)</h3>
       <p>MCP usage &amp; rationale, GenAI/RAG + Agentic AI on Battery Swapping, currency handling, C# code review (LINQ deferred execution, SQL injection), concurrency &amp; load, platform architecture.</p>
       <div class="card-meta">
         <span class="tag blue">10 Questions</span><span class="tag">GenAI / MCP</span>
@@ -168,11 +168,35 @@ window.Pages['companies-home'] = `
     </div>
     <div class="card" onclick="showPage('solera1', document.querySelector('[onclick*=solera1]'))">
       <div class="card-icon">🚗</div>
-      <h3>Solera – Round 1 (Feedback)</h3>
+      <h3>Solera – Attempt 2, Round 1 (recent)</h3>
       <p>Driving-video telemetry platform design with the panel's feedback: scale estimation before technology, PostgreSQL partitioning and denormalization, Cassandra modelling, plus or minus five second event correlation SQL, sliding-window and heap algorithms, real-time streaming, transactional outbox with idempotency and DLQ, observability metrics, embeddings, prompt injection and agent frameworks.</p>
       <div class="card-meta">
         <span class="tag blue">15 Questions</span><span class="tag">System Design</span>
         <span class="tag">Time-Series</span><span class="tag">Agentic AI</span>
+      </div>
+    </div>
+    <div class="card" onclick="showPage('alegeus1', document.querySelector('[onclick*=alegeus1]'))">
+      <div class="card-icon">🏛️</div>
+      <h3>Alegeus – Round 1</h3>
+      <p>Migrating a 25-year-old on-premises system to the cloud, database data-movement tools, REST API design for an Employee resource, keyed dependency injection, async output order, Skip and Take paging, and fixing an EXISTS query on an encrypted column.</p>
+      <div class="card-meta">
+        <span class="tag blue">7 Questions</span><span class="tag">Cloud Migration</span><span class="tag">REST API</span><span class="tag">C# / SQL</span>
+      </div>
+    </div>
+    <div class="card" onclick="showPage('carlzeiss1', document.querySelector('[onclick*=carlzeiss1]'))">
+      <div class="card-icon">🔬</div>
+      <h3>Carl Zeiss – Round 1</h3>
+      <p>Mutual TLS, certificate-based service authentication, token flow through Azure APIM to the API, top 3 per department in SQL and LINQ, protecting a public URL, lossless event-driven design, module federation, OAuth flows and how APIM validates Microsoft tokens.</p>
+      <div class="card-meta">
+        <span class="tag blue">9 Questions</span><span class="tag">mTLS</span><span class="tag">OAuth</span><span class="tag">SQL + LINQ</span>
+      </div>
+    </div>
+    <div class="card" onclick="showPage('hycu1', document.querySelector('[onclick*=hycu1]'))">
+      <div class="card-icon">☁️</div>
+      <h3>HYCU – Round 1</h3>
+      <p>Agent-to-agent handover, how a RAG pipeline is built, frameworks for agentic and RAG systems, agentic AI experience, project and domain experience, and about HYCU.</p>
+      <div class="card-meta">
+        <span class="tag blue">6 Questions</span><span class="tag">Agentic AI</span><span class="tag">RAG</span><span class="tag">A2A / MCP</span>
       </div>
     </div>
     <div class="card" onclick="showPage('zarthi1', document.querySelector('[onclick*=zarthi1]'))">

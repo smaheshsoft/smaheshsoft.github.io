@@ -73,6 +73,14 @@
   #sidebar nav .company-label:hover { background: var(--accent-bg); color: var(--accent); }
   #sidebar nav .company-label .chevron { font-size: 9px; transition: transform 0.2s; display: inline-block; }
   #sidebar nav .sub-group a { padding-left: 36px; font-size: 12.5px; }
+  #sidebar nav .attempt-label {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 16px 7px 30px; color: var(--text2); font-size: 12.5px; font-weight: 600;
+    border-left: 3px solid transparent; cursor: pointer; user-select: none;
+  }
+  #sidebar nav .attempt-label:hover { background: var(--accent-bg); color: var(--accent); }
+  #sidebar nav .attempt-label .chevron { font-size: 8px; transition: transform 0.2s; display: inline-block; }
+  #sidebar nav .sub-group .sub-group a { padding-left: 52px; font-size: 12.5px; }
   #sidebar nav a {
     display: flex; align-items: center; gap: 8px;
     padding: 8px 16px; color: var(--text2); text-decoration: none;

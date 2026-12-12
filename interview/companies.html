@@ -51,15 +51,27 @@
       <a href="#" onclick="showPage('cts',this);return false;">💼 CTS <span class="badge">14</span></a>
       <div class="company-label" onclick="toggleGroup('co-netsmart',this)">🏥 Netsmart <span class="chevron">▼</span></div>
       <div class="nav-group sub-group" id="co-netsmart">
-        <a href="#" onclick="showPage('netsmart',this);return false;">First Attempt <span class="badge">6</span></a>
-        <a href="#" onclick="showPage('netsmart2',this);return false;">2nd Attempt <span class="badge">21</span></a>
+        <div class="attempt-label" onclick="toggleGroup('co-netsmart-a1',this)">Attempt 1 <span class="chevron">▼</span></div>
+        <div class="nav-group sub-group" id="co-netsmart-a1">
+          <a href="#" onclick="showPage('netsmart',this);return false;">Interview <span class="badge">6</span></a>
+        </div>
+        <div class="attempt-label" onclick="toggleGroup('co-netsmart-a2',this)">Attempt 2 <span class="chevron">▼</span></div>
+        <div class="nav-group sub-group" id="co-netsmart-a2">
+          <a href="#" onclick="showPage('netsmart2',this);return false;">Round 1 <span class="badge">21</span></a>
+        </div>
       </div>
       <a href="#" onclick="showPage('wipro',this);return false;">🔷 Wipro <span class="badge">20</span></a>
       <a href="#" onclick="showPage('aezion',this);return false;">🧭 Aezion – Round 1 <span class="badge">24</span></a>
       <div class="company-label" onclick="toggleGroup('co-solera',this)">🔋 Solera <span class="chevron">▼</span></div>
       <div class="nav-group sub-group" id="co-solera">
-        <a href="#" onclick="showPage('solera',this);return false;">Interview <span class="badge">10</span></a>
-        <a href="#" onclick="showPage('solera1',this);return false;">Round 1 (Feedback) <span class="badge">15</span></a>
+        <div class="attempt-label" onclick="toggleGroup('co-solera-a1',this)">Attempt 1 (earlier) <span class="chevron">▼</span></div>
+        <div class="nav-group sub-group" id="co-solera-a1">
+          <a href="#" onclick="showPage('solera',this);return false;">Interview <span class="badge">10</span></a>
+        </div>
+        <div class="attempt-label" onclick="toggleGroup('co-solera-a2',this)">Attempt 2 (recent) <span class="chevron">▼</span></div>
+        <div class="nav-group sub-group" id="co-solera-a2">
+          <a href="#" onclick="showPage('solera1',this);return false;">Round 1 (feedback) <span class="badge">15</span></a>
+        </div>
       </div>
       <div class="company-label" onclick="toggleGroup('co-amtech',this)">🧵 AM Tech Software <span class="chevron">▼</span></div>
       <div class="nav-group sub-group" id="co-amtech">
@@ -74,6 +86,9 @@
         <a href="#" onclick="showPage('epam2',this);return false;">Round 2 <span class="badge">16</span></a>
       </div>
       <a href="#" onclick="showPage('truevalue1',this);return false;">🏷️ Truevaluelabs – Round 1 <span class="badge">9</span></a>
+      <a href="#" onclick="showPage('alegeus1',this);return false;">🏛️ Alegeus – Round 1 <span class="badge">7</span></a>
+      <a href="#" onclick="showPage('carlzeiss1',this);return false;">🔬 Carl Zeiss – Round 1 <span class="badge">9</span></a>
+      <a href="#" onclick="showPage('hycu1',this);return false;">☁️ HYCU – Round 1 <span class="badge">6</span></a>
       <div class="company-label" onclick="toggleGroup('co-zarthi',this)">🛒 Zarthi <span class="chevron">▼</span></div>
       <div class="nav-group sub-group" id="co-zarthi">
         <a href="#" onclick="showPage('zarthi1',this);return false;">Round 1 <span class="badge">5</span></a>
@@ -126,6 +141,9 @@
 <script src="pages/epam2.js"></script>
 <script src="pages/truevalue1.js"></script>
 <script src="pages/solera1.js"></script>
+<script src="pages/alegeus1.js"></script>
+<script src="pages/carlzeiss1.js"></script>
+<script src="pages/hycu1.js"></script>
 <script src="pages/zarthi1.js"></script>
 <script src="pages/zarthi2.js"></script>
 <script src="pages/topics.js"></script>

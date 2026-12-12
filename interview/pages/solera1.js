@@ -1,8 +1,8 @@
 window.Pages = window.Pages || {};
 window.Pages['solera1'] = `
   <div class="page-header">
-    <div class="breadcrumb">Home › <span>Solera – Round 1 (Feedback)</span></div>
-    <h1>🚗 Solera — Round 1: Driving-Video Telemetry Design, Time-Series SQL, Reliability and AI — with Panel Feedback</h1>
+    <div class="breadcrumb">Home › Solera › <span>Attempt 2 – Round 1 (recent, with feedback)</span></div>
+    <h1>🚗 Solera — Attempt 2, Round 1 (recent): Driving-Video Telemetry Design, Time-Series SQL, Reliability and AI — with Panel Feedback</h1>
     <p>Scale-first design · technology selection · PostgreSQL partitioning · Cassandra · ±5 second event correlation · sliding window and heaps · real-time ingestion · denormalization · transactional outbox · observability · embeddings · prompt injection · agentic frameworks</p>
   </div>
   <div class="stats-bar" style="margin-bottom:20px;">

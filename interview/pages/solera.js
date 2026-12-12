@@ -1,8 +1,8 @@
 window.Pages = window.Pages || {};
 window.Pages['solera'] = `
   <div class="page-header">
-    <div class="breadcrumb">Home › <span>Solera</span></div>
-    <h1>🔋 Solera Interview</h1>
+    <div class="breadcrumb">Home › Solera › <span>Attempt 1 – Interview (earlier)</span></div>
+    <h1>🔋 Solera Interview — Attempt 1 (earlier)</h1>
     <p>MCP · GenAI/RAG on Battery Swapping · Agentic AI · Currency Handling · C# Code Review (LINQ + SQL Injection) · Concurrency &amp; Load · Platform Architecture</p>
   </div>
   <div class="qa-list">
