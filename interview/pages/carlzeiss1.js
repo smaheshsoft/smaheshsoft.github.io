@@ -3,12 +3,13 @@ window.Pages['carlzeiss1'] = `
   <div class="page-header">
     <div class="breadcrumb">Home › <span>Carl Zeiss – Round 1</span></div>
     <h1>🔬 Carl Zeiss — Round 1: Mutual TLS, Certificate Auth, Token Flow through APIM, Top-N SQL and LINQ, Reliable Events, Module Federation, OAuth</h1>
-    <p>Mutual TLS · certificate-based service authentication · authentication from client to API gateway (Azure APIM) to API · top 3 per department in SQL and LINQ · recent module and public URL protection · not losing events · module federation · OAuth flows · how APIM and App Service trust a Microsoft token</p>
+    <p>Mutual TLS · certificate-based service authentication · authentication from client to API gateway (Azure APIM) to API · top 3 per department in SQL and LINQ · recent module and public URL protection · not losing events · module federation · OAuth flows · how APIM and App Service trust a Microsoft token · whether each call hits Entra ID · device integration with a local system</p>
   </div>
   <div class="stats-bar" style="margin-bottom:20px;">
-    <div class="stat-box"><div class="num">9</div><div class="label">Questions</div></div>
-    <div class="stat-box"><div class="num">6</div><div class="label">Security / Identity</div></div>
+    <div class="stat-box"><div class="num">11</div><div class="label">Questions</div></div>
+    <div class="stat-box"><div class="num">7</div><div class="label">Security / Identity</div></div>
     <div class="stat-box"><div class="num">1</div><div class="label">SQL + LINQ</div></div>
+    <div class="stat-box"><div class="num">1</div><div class="label">Device / IoT</div></div>
   </div>
   <div class="warn-box" style="margin-bottom:16px;">⚠️ The Patient, Procedure and Department table columns in Q4 are <strong>assumed</strong> because the interviewer did not give a schema — say so, then state the ranking rule you pick. For Q5, describe only what you actually built on the Battery Swapping and Energy Platform; the protections listed there are the standard design to compare against your real setup.</div>
   <div class="qa-list">
@@ -651,6 +652,171 @@ builder.Services.AddMicrosoftIdentityWebApiAuthentication(builder.Configuration,
 
           <div class="tip-box">✅ Interview line: "The token is a JWT signed by Entra ID; APIM and App Service fetch the public keys from the tenant's OpenID Connect metadata, cache them, verify the signature locally, and check issuer, audience, expiry and scopes. No call to Microsoft per request, and key rotation is handled by refreshing the metadata."</div>
           <p>Related: Q3 (token path through APIM) and Truevaluelabs Q6 (Entra ID token validation).</p>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="qa-card">
+      <div class="qa-num">Q10</div>
+      <div class="qa-body">
+        <div class="qa-question">How does token validation happen at the APIM level and at the App Service level — do both call Microsoft Entra ID on every request?</div>
+        <div class="qa-answer">
+          <div class="ans-block"><div class="ans-label">Short answer — no. Neither calls Entra ID per request. The token is a self-contained signed JWT: each layer validates it locally with Microsoft's public signing keys, which it downloads from the tenant's metadata endpoint and caches; Entra ID is contacted only to refresh the metadata or keys (on first use, on a schedule, or when an unknown key id appears), not to check each token</div>
+          <div class="qa-answer">"Both APIM and App Service validate the token locally. Entra ID signs the token with a private key and publishes the matching public keys at the JWKS address in the tenant's OpenID Connect metadata. APIM's validate-jwt policy and App Service authentication, or the JWT bearer middleware in my code, fetch that metadata once, cache the keys, and verify the signature in memory on every call, then check issuer, audience, expiry and scopes. So there is no network call to Microsoft per request — which is also why it scales and keeps working during a short Entra outage. The trade-off is that a valid token stays valid until it expires, even if the user was disabled a minute ago."</div></div>
+
+          <div class="ans-block"><div class="ans-label">Per request versus occasionally</div>
+          <div class="decision-table">
+            <div class="dt-row dt-header" style="grid-template-columns:1fr 1.5fr 1.5fr;"><div>Layer</div><div>On every request (local)</div><div>Occasionally (call to Entra metadata)</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 1.5fr 1.5fr;"><div class="dt-name">APIM validate-jwt</div><div>Verify signature with a cached key, check iss, aud, exp, nbf and required claims</div><div>Load OpenID configuration and keys; the policy caches them and refreshes periodically or on an unknown key id</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 1.5fr 1.5fr;"><div class="dt-name">App Service authentication</div><div>The built-in module verifies the token and injects identity headers</div><div>Reads the metadata and keys and caches them</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 1.5fr 1.5fr;"><div class="dt-name">API code (JwtBearer)</div><div>Library validates signature, issuer, audience and lifetime</div><div>Configuration manager downloads metadata once, then refreshes (about daily, and sooner after a validation failure caused by key rotation)</div></div>
+          </div>
+          <p>The exact refresh intervals are implementation details that vary by product and version — say "cached and refreshed", not a specific number, unless you have checked.</p></div>
+
+          <div class="ans-block"><div class="ans-label">What does call Entra ID</div>
+          <div class="decision-table">
+            <div class="dt-row" style="grid-template-columns:1.2fr 2.6fr;"><div class="dt-name">The client getting a token</div><div>Sign-in and token requests go to Entra ID; refresh tokens renew access tokens without another sign-in</div></div>
+            <div class="dt-row" style="grid-template-columns:1.2fr 2.6fr;"><div class="dt-name">Managed identity or client credentials</div><div>Services request their own tokens; libraries cache them until near expiry</div></div>
+            <div class="dt-row" style="grid-template-columns:1.2fr 2.6fr;"><div class="dt-name">On-behalf-of</div><div>An API exchanging the user token for a downstream token calls the token endpoint</div></div>
+            <div class="dt-row" style="grid-template-columns:1.2fr 2.6fr;"><div class="dt-name">Reading user or group details</div><div>Calls to Microsoft Graph when you need more than the token carries</div></div>
+            <div class="dt-row" style="grid-template-columns:1.2fr 2.6fr;"><div class="dt-name">Token introspection (not used for these JWTs)</div><div>An online check per request is the pattern for opaque tokens in other systems; with Entra JWTs, local validation is the norm</div></div>
+          </div></div>
+
+          <div class="ans-block"><div class="ans-label">The consequence — revocation and freshness</div>
+          <div class="decision-table">
+            <div class="dt-row dt-header" style="grid-template-columns:1fr 2.8fr;"><div>Issue</div><div>Handling</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 2.8fr;"><div class="dt-name">Disabled user, still valid token</div><div>Access continues until the token expires (access tokens are short lived); keep lifetimes short; sensitive actions can re-check against the directory or a cache of revoked users</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 2.8fr;"><div class="dt-name">Continuous access evaluation</div><div>Entra supports it for supported clients and services so critical events (disabled account, password change) can end access sooner than token expiry — confirm current support for your resources</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 2.8fr;"><div class="dt-name">Key rotation</div><div>Because keys come from metadata, a rotation is picked up automatically; hard-coded keys would break</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 2.8fr;"><div class="dt-name">Entra outage</div><div>Already-issued tokens still validate; new sign-ins and token refreshes fail; cached keys keep working until they expire from cache</div></div>
+          </div></div>
+
+          <div class="ans-block"><div class="ans-label">Two layers, same keys, no double call to Microsoft</div>
+          <div class="flow-box">
+            <div class="flow-step">Client gets token from Entra ID (once per token lifetime)</div><div class="flow-arrow">→</div>
+            <div class="flow-step blue">APIM: local signature + claim checks (keys cached)</div><div class="flow-arrow">→</div>
+            <div class="flow-step blue">App Service or API: local signature + claim checks (keys cached)</div><div class="flow-arrow">→</div>
+            <div class="flow-step">Authorise: scopes, roles, resource and tenant rules</div>
+          </div></div>
+
+          <div class="tip-box">✅ Interview line: "Neither calls Entra ID per request. The JWT is signed; APIM and App Service download the tenant's public keys from the OpenID metadata, cache them, and verify signature, issuer, audience and expiry locally — Entra is contacted only to refresh the keys. The cost of that design is that a valid token lives until expiry, so I keep lifetimes short and add checks for sensitive actions."</div>
+          <p>Related: Q3 (token path) and Q9 (where the keys come from).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-num">Q11</div>
+      <div class="qa-body">
+        <div class="qa-question">Device integration — have you worked on device-specific communication, where the device runs its own system locally?</div>
+        <div class="qa-answer">
+          <div class="ans-block"><div class="ans-label">Short answer — yes, on the Battery Swapping platform (devices into IoT Hub and Event Hub); the design for a device with a local system is an edge agent next to the device that speaks the device protocol locally, buffers data when offline, authenticates with its own identity, and talks to the cloud over a secure outbound channel using telemetry, commands and desired-state messages, with updates, retries and idempotency designed in</div>
+          <div class="qa-answer">"On the Battery Swapping and Energy Platform, devices send telemetry through IoT Hub and Event Hub into Azure Functions and AKS services, and the platform sends commands back. [Say exactly what you built: protocols, device types, who wrote the firmware.] For a device that runs its own software locally, I put an edge component beside it — it talks to the device in its native protocol such as serial, Modbus, OPC UA, Bluetooth or a local HTTP API, normalises the data, stores it locally when the network is down, and forwards it to the cloud over an outbound, encrypted connection with MQTT or AMQP. Every device has its own identity, commands are acknowledged and idempotent, and firmware or configuration updates roll out in stages with rollback."</div></div>
+
+          <div class="ans-block"><div class="ans-label">Architecture — device, edge, cloud</div>
+          <div class="lyr-wrap">
+            <div class="lyr-box"><div class="lyr-two"><div class="lyr-card hl">Device with its own local system: sensors, local software, local storage</div></div></div>
+            <div class="lyr-down">Local protocol: serial, USB, Modbus, OPC UA, Bluetooth LE, local HTTP or file API</div>
+            <div class="lyr-box"><div class="lyr-two"><div class="lyr-card">Edge agent or gateway: protocol adapter · normalise data · local buffer (store and forward) · local rules · command executor · update agent</div></div></div>
+            <div class="lyr-down">Outbound TLS: MQTT or AMQP or HTTPS, device identity (X.509 or token)</div>
+            <div class="lyr-box"><div class="lyr-two"><div class="lyr-card hl">Cloud ingestion: IoT Hub (device registry, twin, direct methods) → Event Hub or stream → processing</div></div></div>
+            <div class="lyr-down">Events and commands</div>
+            <div class="lyr-box"><div class="lyr-two"><div class="lyr-card">Services: storage, rules and alerts, APIs, dashboards; commands sent back to the device</div></div></div>
+            <div class="lyr-cap">The device initiates the connection outward, so no inbound firewall ports open on the device network.</div>
+          </div></div>
+
+          <div class="ans-block"><div class="ans-label">Protocol choices</div>
+          <div class="decision-table">
+            <div class="dt-row dt-header" style="grid-template-columns:1fr 1.7fr 1.7fr;"><div>Protocol</div><div>Strength</div><div>Typical use</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 1.7fr 1.7fr;"><div class="dt-name">MQTT</div><div>Lightweight publish and subscribe, good on unreliable links, quality-of-service levels, last-will message</div><div>Telemetry and commands from constrained devices</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 1.7fr 1.7fr;"><div class="dt-name">AMQP</div><div>Reliable messaging, richer features</div><div>Gateways and edge-to-cloud links</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 1.7fr 1.7fr;"><div class="dt-name">HTTPS / REST</div><div>Simple, firewall friendly</div><div>Occasional uploads, device-initiated calls</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 1.7fr 1.7fr;"><div class="dt-name">WebSocket / gRPC</div><div>Streaming, bidirectional</div><div>Richer, higher-bandwidth devices</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 1.7fr 1.7fr;"><div class="dt-name">OPC UA, Modbus, serial/USB, BLE</div><div>Local industrial and device buses</div><div>Between the device and the edge agent, not usually over the internet</div></div>
+          </div></div>
+
+          <div class="ans-block"><div class="ans-label">Message types between cloud and device</div>
+          <div class="decision-table">
+            <div class="dt-row dt-header" style="grid-template-columns:1fr 1.8fr 1.6fr;"><div>Type</div><div>Meaning</div><div>IoT Hub feature (Azure)</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 1.8fr 1.6fr;"><div class="dt-name">Telemetry</div><div>Device to cloud, continuous readings and events</div><div>Device-to-cloud messages</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 1.8fr 1.6fr;"><div class="dt-name">Reported and desired state</div><div>Device reports its state; cloud sets the wanted configuration; the device converges</div><div>Device twin</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 1.8fr 1.6fr;"><div class="dt-name">Commands</div><div>Cloud asks the device to do something now and get a response</div><div>Direct methods (needs the device online); cloud-to-device messages for queued commands</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 1.8fr 1.6fr;"><div class="dt-name">Files</div><div>Large uploads such as logs or images</div><div>File upload through Blob storage</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 1.8fr 1.6fr;"><div class="dt-name">Updates</div><div>Firmware or software rollout</div><div>Device management jobs or an update service</div></div>
+          </div></div>
+
+          <div class="ans-block"><div class="ans-label">Edge agent: store and forward with idempotent delivery (C#)</div>
+          <div class="code-box">public class EdgeForwarder(IDeviceReader device, ILocalQueue queue, IMqttPublisher cloud)
+{
+    // 1 read from the local system and persist first, so nothing is lost if the network is down
+    public async Task CaptureAsync(CancellationToken ct)
+    {
+        await foreach (var reading in device.ReadAsync(ct))
+        {
+            await queue.EnqueueAsync(new Envelope
+            {
+                MessageId = Guid.NewGuid().ToString(),     // lets the cloud drop duplicates
+                DeviceId  = reading.DeviceId,
+                Sequence  = reading.Sequence,              // per-device counter for ordering and gap detection
+                TimestampUtc = reading.TimestampUtc,       // device time; the cloud also records receive time
+                Payload   = reading.Payload
+            }, ct);
+        }
+    }
+
+    // 2 forward when connected; remove only after the cloud acknowledges
+    public async Task ForwardAsync(CancellationToken ct)
+    {
+        while (!ct.IsCancellationRequested)
+        {
+            var batch = await queue.PeekAsync(100, ct);
+            if (batch.Count == 0 || !cloud.IsConnected) { await Task.Delay(TimeSpan.FromSeconds(2), ct); continue; }
+
+            try
+            {
+                await cloud.PublishAsync(batch, qos: 1, ct);        // at-least-once
+                await queue.RemoveAsync(batch, ct);                 // delete only after acknowledgement
+            }
+            catch (Exception) { await Task.Delay(Backoff.Next(), ct); }   // retry with backoff and jitter
+        }
+    }
+}</div>
+          <p>The cloud side deduplicates on message id and uses the sequence to spot gaps and reorder — the same ideas as the outbox and idempotent consumer in Q6.</p></div>
+
+          <div class="ans-block"><div class="ans-label">Design concerns for a device with a local system</div>
+          <div class="decision-table">
+            <div class="dt-row dt-header" style="grid-template-columns:1fr 2.8fr;"><div>Concern</div><div>Approach</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 2.8fr;"><div class="dt-name">Identity and onboarding</div><div>A unique identity per device (X.509 certificate or TPM-backed key); a provisioning service such as the Device Provisioning Service so devices register themselves; never a shared credential across devices</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 2.8fr;"><div class="dt-name">Security</div><div>Outbound-only TLS connections, certificate rotation, secure boot where available, least-privilege command set, signed firmware, no inbound ports</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 2.8fr;"><div class="dt-name">Offline operation</div><div>Local buffer with a size and retention limit; the device keeps working with local rules when disconnected; backoff and jitter on reconnect to avoid a thundering herd</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 2.8fr;"><div class="dt-name">Delivery guarantees</div><div>At-least-once with message ids, sequence numbers, acknowledgements and deduplication in the cloud</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 2.8fr;"><div class="dt-name">Time</div><div>Device clocks drift; record device time and server receive time; synchronise clocks (NTP); order by sequence for the same device</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 2.8fr;"><div class="dt-name">Commands</div><div>Make them idempotent, time-limited and acknowledged; track status (sent, received, done, failed); reject unsafe commands locally</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 2.8fr;"><div class="dt-name">Updates</div><div>Staged rollout to a small ring first, health check, automatic rollback to the last good image, version reporting in the twin</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 2.8fr;"><div class="dt-name">Versioning</div><div>Versioned message schemas so old devices keep working while the platform evolves</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 2.8fr;"><div class="dt-name">Observability</div><div>Heartbeat, last-seen time, connectivity state, per-device error rates, fleet dashboards, and remote log upload</div></div>
+            <div class="dt-row" style="grid-template-columns:1fr 2.8fr;"><div class="dt-name">Data privacy and regulation</div><div>Minimise and encrypt data, separate personal data; for regulated devices (for example medical) follow the applicable validation and audit rules and keep traceability of software versions</div></div>
+          </div></div>
+
+          <div class="ans-block"><div class="ans-label">What you can truthfully claim (resume-backed)</div>
+          <div class="decision-table">
+            <div class="dt-row" style="grid-template-columns:1.2fr 2.6fr;"><div class="dt-name">Platform</div><div>Battery Swapping and Energy Platform, Wissen Technology, December 2024 to present</div></div>
+            <div class="dt-row" style="grid-template-columns:1.2fr 2.6fr;"><div class="dt-name">Device path</div><div>IoT Hub, then Event Hub, then Azure Functions and AKS microservices, with PostgreSQL, Redis and Blob storage</div></div>
+            <div class="dt-row" style="grid-template-columns:1.2fr 2.6fr;"><div class="dt-name">Quality attributes</div><div>Multi-region and a 99.99% availability target</div></div>
+          </div>
+          <p>Device protocols, edge software, firmware, provisioning and offline handling are not on your resume. Describe only the parts you worked on; present the rest as the design you would use. If the interviewer's device is a specific type (for example medical or imaging equipment), ask what protocol it exposes locally and whether it may connect outward.</p></div>
+
+          <div class="ans-block"><div class="ans-label">Questions to ask back</div>
+          <div class="decision-table">
+            <div class="dt-row" style="grid-template-columns:1.2fr 2.6fr;"><div class="dt-name">Connectivity</div><div>Does the device run on a hospital or factory network, can it open outbound connections, and how often is it offline?</div></div>
+            <div class="dt-row" style="grid-template-columns:1.2fr 2.6fr;"><div class="dt-name">Interface</div><div>What does the local system expose: a file drop, a database, a REST service, a vendor SDK, or a serial port?</div></div>
+            <div class="dt-row" style="grid-template-columns:1.2fr 2.6fr;"><div class="dt-name">Data</div><div>What volume and sensitivity, and what are the retention and regulatory rules?</div></div>
+            <div class="dt-row" style="grid-template-columns:1.2fr 2.6fr;"><div class="dt-name">Control</div><div>Does the cloud only read data, or also send commands and updates?</div></div>
+          </div></div>
+
+          <div class="tip-box">✅ Interview line: "On the Battery Swapping platform, devices feed IoT Hub and Event Hub into our services. For a device with its own local system I use an edge agent next to it: local protocol adapter, store and forward, outbound TLS to the cloud with per-device identity, idempotent commands, staged updates and heartbeat monitoring. [Name exactly what you built.]"</div>
+          <p>Related: Q6 (reliable events), Q2 (certificate identity) and Zarthi Round 1, Q5 (event envelope, outbox and inbox).</p>
         </div>
       </div>
     </div>

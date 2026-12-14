@@ -28,6 +28,7 @@ const PAGE_META = {
   'solera1':                  { title:'Solera – Attempt 2, Round 1',       icon:'🚗', cat:'company'   },
   'alegeus1':                 { title:'Alegeus – Round 1',             icon:'🏛️', cat:'company'   },
   'carlzeiss1':               { title:'Carl Zeiss – Round 1',          icon:'🔬', cat:'company'   },
+  'carlzeiss2':               { title:'Carl Zeiss – Round 2',          icon:'🔬', cat:'company'   },
   'hycu1':                    { title:'HYCU – Round 1',                icon:'☁️', cat:'company'   },
   'zarthi1':                  { title:'Zarthi – Round 1',              icon:'🛒', cat:'company'   },
   'zarthi2':                  { title:'Zarthi – Round 2',              icon:'🛒', cat:'company'   },

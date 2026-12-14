@@ -8,8 +8,8 @@ window.Pages['companies-home'] = `
 
   <div class="stats-bar">
     <div class="stat-box"><div class="num">15</div><div class="label">Companies</div></div>
-    <div class="stat-box"><div class="num">245+</div><div class="label">Questions</div></div>
-    <div class="stat-box"><div class="num">25</div><div class="label">Rounds</div></div>
+    <div class="stat-box"><div class="num">254+</div><div class="label">Questions</div></div>
+    <div class="stat-box"><div class="num">26</div><div class="label">Rounds</div></div>
   </div>
 
   <div class="alert tip">
@@ -186,9 +186,17 @@ window.Pages['companies-home'] = `
     <div class="card" onclick="showPage('carlzeiss1', document.querySelector('[onclick*=carlzeiss1]'))">
       <div class="card-icon">🔬</div>
       <h3>Carl Zeiss – Round 1</h3>
-      <p>Mutual TLS, certificate-based service authentication, token flow through Azure APIM to the API, top 3 per department in SQL and LINQ, protecting a public URL, lossless event-driven design, module federation, OAuth flows and how APIM validates Microsoft tokens.</p>
+      <p>Mutual TLS, certificate-based service authentication, token flow through Azure APIM to the API, top 3 per department in SQL and LINQ, protecting a public URL, lossless event-driven design, module federation, OAuth flows how APIM validates Microsoft tokens (and whether it calls Entra ID each time), and device integration.</p>
       <div class="card-meta">
-        <span class="tag blue">9 Questions</span><span class="tag">mTLS</span><span class="tag">OAuth</span><span class="tag">SQL + LINQ</span>
+        <span class="tag blue">11 Questions</span><span class="tag">mTLS</span><span class="tag">OAuth</span><span class="tag">SQL + LINQ</span>
+      </div>
+    </div>
+    <div class="card" onclick="showPage('carlzeiss2', document.querySelector('[onclick*=carlzeiss2]'))">
+      <div class="card-icon">🔬</div>
+      <h3>Carl Zeiss – Round 2</h3>
+      <p>Current role, how to design a solution, toughest challenges (serverless to AKS, public tracking page), correlation IDs across microservices, career roadmap, team challenges, enforcing standards, and non-functional aspects of design and review.</p>
+      <div class="card-meta">
+        <span class="tag blue">9 Questions</span><span class="tag">Design</span><span class="tag">Leadership</span><span class="tag">Standards</span>
       </div>
     </div>
     <div class="card" onclick="showPage('hycu1', document.querySelector('[onclick*=hycu1]'))">
