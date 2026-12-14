@@ -166,6 +166,14 @@ window.Pages['companies-home'] = `
         <span class="tag">Zero Trust</span><span class="tag">.NET</span>
       </div>
     </div>
+    <div class="card" onclick="showPage('soleraprep', document.querySelector('[onclick*=soleraprep]'))">
+      <div class="card-icon">📘</div>
+      <h3>Solera – Next-Round Prep Guide</h3>
+      <p>One-page preparation guide from the recruiter's notes: system design, C# and LINQ drills including ±5 second sensor matching, DI and EF Core, outbox and idempotency, troubleshooting, multitenancy, AI / RAG / MCP, and a code-review exercise.</p>
+      <div class="card-meta">
+        <span class="tag blue">Prep Guide</span><span class="tag">Coding Drills</span><span class="tag">Design</span><span class="tag">AI</span>
+      </div>
+    </div>
     <div class="card" onclick="showPage('solera1', document.querySelector('[onclick*=solera1]'))">
       <div class="card-icon">🚗</div>
       <h3>Solera – Attempt 2, Round 1 (recent)</h3>

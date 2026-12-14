@@ -26,6 +26,7 @@ const PAGE_META = {
   'epam1':                    { title:'EPAM – Round 1',                icon:'🧩', cat:'company'   },
   'epam2':                    { title:'EPAM – Round 2',                icon:'🎓', cat:'company'   },
   'solera1':                  { title:'Solera – Attempt 2, Round 1',       icon:'🚗', cat:'company'   },
+  'soleraprep':               { title:'Solera – Next-Round Prep Guide',    icon:'📘', cat:'company'   },
   'alegeus1':                 { title:'Alegeus – Round 1',             icon:'🏛️', cat:'company'   },
   'carlzeiss1':               { title:'Carl Zeiss – Round 1',          icon:'🔬', cat:'company'   },
   'carlzeiss2':               { title:'Carl Zeiss – Round 2',          icon:'🔬', cat:'company'   },
