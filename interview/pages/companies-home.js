@@ -8,8 +8,8 @@ window.Pages['companies-home'] = `
 
   <div class="stats-bar">
     <div class="stat-box"><div class="num">15</div><div class="label">Companies</div></div>
-    <div class="stat-box"><div class="num">254+</div><div class="label">Questions</div></div>
-    <div class="stat-box"><div class="num">26</div><div class="label">Rounds</div></div>
+    <div class="stat-box"><div class="num">270+</div><div class="label">Questions</div></div>
+    <div class="stat-box"><div class="num">27</div><div class="label">Rounds</div></div>
   </div>
 
   <div class="alert tip">
@@ -164,6 +164,14 @@ window.Pages['companies-home'] = `
       <div class="card-meta">
         <span class="tag blue">9 Questions</span><span class="tag">Multi-Tenant</span>
         <span class="tag">Zero Trust</span><span class="tag">.NET</span>
+      </div>
+    </div>
+    <div class="card" onclick="showPage('solera2', document.querySelector('[onclick*=solera2]'))">
+      <div class="card-icon">🚗</div>
+      <h3>Solera – Attempt 2, Round 2</h3>
+      <p>Four code-review snippets (captive DbContext, null handling, modifying a list while iterating, API controller) and agentic AI design: agent framework vs tool, handover, context and cost control, semantic vs hybrid search, security, small models, and the supervisor pattern.</p>
+      <div class="card-meta">
+        <span class="tag blue">16 Questions</span><span class="tag">Code Review</span><span class="tag">Agentic AI</span><span class="tag">RAG</span>
       </div>
     </div>
     <div class="card" onclick="showPage('soleraprep', document.querySelector('[onclick*=soleraprep]'))">
